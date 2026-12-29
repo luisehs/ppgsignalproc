@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppgsignalproc"
+version = "0.3.0"
+description = "PPG signal processing: quality check, filtering, beat detection and numeric features"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+wfdb = ["wfdb"]
+neurokit = ["neurokit2"]
+test = ["pytest"]
+
+# the package files are directly in src/
+[tool.setuptools]
+packages = ["ppgsignalproc"]
+package-dir = {ppgsignalproc = "src"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
